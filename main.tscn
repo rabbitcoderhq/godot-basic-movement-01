@@ -1,0 +1,45 @@
+[gd_scene format=3 uid="uid://v2gt6lqkrlti"]
+
+[ext_resource type="Script" uid="uid://bhi3evkg1i8oj" path="res://player.gd" id="1_0xm2m"]
+[ext_resource type="Texture2D" uid="uid://ckxutsnr864dh" path="res://icon.svg" id="1_ig7tw"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_pikar"]
+size = Vector2(64, 64)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_liieq"]
+size = Vector2(32, 200)
+
+[node name="Main" type="Node2D" unique_id=1103451548]
+
+[node name="Background" type="ColorRect" parent="." unique_id=2053096872]
+offset_right = 960.0
+offset_bottom = 540.0
+color = Color(0.10980392, 0.1764706, 0.2509804, 1)
+
+[node name="Player" type="CharacterBody2D" parent="." unique_id=1504783361]
+position = Vector2(480, 270)
+motion_mode = 1
+script = ExtResource("1_0xm2m")
+
+[node name="Sprite2D" type="Sprite2D" parent="Player" unique_id=516545544]
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("1_ig7tw")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player" unique_id=2137655432]
+shape = SubResource("RectangleShape2D_pikar")
+
+[node name="Node" type="Node" parent="." unique_id=91239525]
+
+[node name="Wall" type="StaticBody2D" parent="." unique_id=859160301]
+position = Vector2(720, 270)
+
+[node name="Visual" type="ColorRect" parent="Wall" unique_id=721138980]
+offset_left = -16.0
+offset_top = -100.0
+offset_right = 16.0
+offset_bottom = 100.0
+mouse_filter = 2
+color = Color(0.39215687, 0.45490196, 0.54509807, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Wall" unique_id=1579000902]
+shape = SubResource("RectangleShape2D_liieq")
